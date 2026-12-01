@@ -1,4 +1,4 @@
-# Разблокировка активов и управление ликвидностью
+# Индивидуальные тарифы
 
 [Открыть предложение на Workspace](https://workspace.api43.ru/project/euroclear/) · [Резервная страница GitHub Pages](https://grarse.github.io/team-projects/corporate-liquidity-proposal/)
 

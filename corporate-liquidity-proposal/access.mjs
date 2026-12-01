@@ -31,7 +31,7 @@ $('login-form').addEventListener('submit',async event=>{
     compiled=compileWorkspace(workspace);
     const frame=$('proposal-frame');frame.srcdoc=compiled.html;
     $('password').value='';$('password').type='password';$('show-password').setAttribute('aria-pressed','false');$('show-password').setAttribute('aria-label','Показать пароль');
-    $('gate').hidden=true;$('proposal').hidden=false;document.title='Индивидуальное предложение';status('');
+    $('gate').hidden=true;$('proposal').hidden=false;document.title='Индивидуальные тарифы';status('');
     frame.addEventListener('load',()=>{try{frame.contentWindow.focus();}catch{/* Focus is optional. */}},{once:true});
   } catch(cause) {
     compiled?.revoke();compiled=null;status('');
@@ -42,6 +42,6 @@ $('login-form').addEventListener('submit',async event=>{
 $('lock-proposal').addEventListener('click',()=>{
   clearPrintCopy();
   $('proposal-frame').removeAttribute('srcdoc');$('proposal').hidden=true;$('gate').hidden=false;
-  compiled?.revoke();compiled=null;$('password').value='';error('');status('');document.title='Индивидуальное предложение · Вход';$('password').focus();
+  compiled?.revoke();compiled=null;$('password').value='';error('');status('');document.title='Индивидуальные тарифы';$('password').focus();
 });
 // Credentials and decryption keys are never persisted or sent to a server.
