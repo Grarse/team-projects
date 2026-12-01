@@ -4,6 +4,11 @@ const $=id=>document.getElementById(id);
 let packet=null,compiled=null,busy=false;
 function status(text){$('login-status').textContent=text;}
 function error(text){$('login-error').textContent=text;$('login-error').hidden=!text;}
+function clearPrintCopy(){document.querySelectorAll('[data-proposal-print]').forEach(node=>node.remove());}
+addEventListener('beforeprint',()=>{
+  if(!$('proposal').hidden&&$('proposal-frame').hasAttribute('srcdoc'))$('proposal-frame').contentWindow.dispatchEvent(new Event('proposal:prepare-print'));
+});
+addEventListener('afterprint',clearPrintCopy);
 $('show-password').addEventListener('click',()=>{
   const visible=$('password').type==='password';$('password').type=visible?'text':'password';
   $('show-password').setAttribute('aria-pressed',String(visible));$('show-password').setAttribute('aria-label',visible?'Скрыть пароль':'Показать пароль');
@@ -35,6 +40,7 @@ $('login-form').addEventListener('submit',async event=>{
   } finally {plain?.fill(0);busy=false;$('open-button').disabled=false;$('login-form').setAttribute('aria-busy','false');}
 });
 $('lock-proposal').addEventListener('click',()=>{
+  clearPrintCopy();
   $('proposal-frame').removeAttribute('srcdoc');$('proposal').hidden=true;$('gate').hidden=false;
   compiled?.revoke();compiled=null;$('password').value='';error('');status('');document.title='Индивидуальное предложение · Вход';$('password').focus();
 });
