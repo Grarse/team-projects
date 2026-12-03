@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#19151f"><meta name="robots" content="noindex,nofollow">
+  <title>Покрытие убытка · AMNR и AMFL</title>
+  <meta property="og:type" content="website"><meta property="og:title" content="Калькулятор покрытия убытка · AMNR и AMFL"><meta property="og:url" content="https://grarse.github.io/team-projects/asset-recovery-calculator/">
+  <meta name="description" content="Рассчитайте срок покрытия убытка доходом от текущих и дополнительных активов. Историческая динамика AMNR и AMFL и отдельный прогнозный сценарий.">
+  <link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <header class="topbar"><div class="page-width"><a class="brand" href="#main"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span>Калькулятор восстановления</a><span class="local-label">AMNR · AMFL</span></div></header>
+  <main id="main" class="page-width">
+    <div class="page-heading"><div><p class="eyebrow">Активы и доходность</p><h1>За сколько дней доход<br>покроет убыток?</h1></div><p>Укажите активы и убыток, выберите прогнозную доходность. Ниже — биржевая динамика двух фондов на вашу общую сумму.</p></div>
+
+    <section class="scenario" aria-labelledby="scenario-title">
+      <div class="section-top"><h2 id="scenario-title">Ваш сценарий</h2><span>Измените пример под свои суммы</span></div>
+      <div class="asset-inputs">
+        <label class="money-field" for="current-assets"><span>Текущие активы</span><span class="money-input"><input id="current-assets" aria-label="Текущие активы ₽" type="text" inputmode="decimal" value="30 000 000" autocomplete="off" aria-describedby="current-error"><span>₽</span></span><small class="field-error" id="current-error" hidden></small></label>
+        <label class="money-field" for="additional-assets"><span>Дополнительные активы</span><span class="money-input"><input id="additional-assets" aria-label="Дополнительные активы ₽" type="text" inputmode="decimal" value="0" autocomplete="off" aria-describedby="additional-error"><span>₽</span></span><small class="field-error" id="additional-error" hidden></small></label>
+        <label class="money-field loss-field" for="loss-amount"><span>Убыток</span><span class="money-input"><input id="loss-amount" aria-label="Убыток ₽" type="text" inputmode="decimal" value="3 000 000" autocomplete="off" aria-describedby="loss-error"><span>₽</span></span><small class="field-error" id="loss-error" hidden></small></label>
+      </div>
+      <div class="total-row"><span>Итого активов для расчёта</span><output id="total-assets" aria-live="polite">30 000 000 ₽</output><span class="total-caption">Текущие + дополнительные</span></div>
+      <p class="field-error" id="assets-error" role="alert" hidden></p>
+
+      <div class="forecast-layout">
+        <div class="forecast-controls">
+          <div class="rate-heading"><label for="forecast-rate">Прогнозная доходность</label><span class="rate-number"><input id="forecast-rate-number" type="number" min="10" max="30" step="0.1" value="15" inputmode="decimal" aria-label="Прогнозная доходность, % годовых"><span>% годовых</span></span></div>
+          <input id="forecast-rate" class="yield-slider" type="range" min="10" max="30" step="0.1" value="15" aria-describedby="forecast-description">
+          <div class="slider-labels"><span>10%</span><span>20%</span><span>30%</span></div>
+          <p class="field-error" id="forecast-error" role="alert" hidden></p>
+          <p id="forecast-description" class="forecast-description">Сценарий с капитализацией дохода. Ставка задаётся вами и применяется ко всей сумме активов.</p>
+          <details class="forecast-method"><summary>Как считается срок</summary><div><p>Доход через n дней = активы × ((1 + ставка / 100)<sup>n / 365</sup> − 1). Используется эффективная годовая доходность с капитализацией, база — 365 дней.</p><p>Находим первый полный календарный день, в который доход не меньше убытка. Отсчёт — с сегодняшней даты. Убыток не вычитается из введённых активов: это отдельная цель покрытия.</p><p>Все активы размещаются сразу. Вывод средств, налоги и дополнительные комиссии в прогноз не включены. Исторические результаты AMNR и AMFL не подставляются в прогнозную ставку.</p></div></details>
+        </div>
+        <div class="recovery-result" id="recovery-result" role="status" aria-live="polite" aria-atomic="true"></div>
+      </div>
+      <p class="scenario-note">Расчётный сценарий при постоянной заданной доходности. Фактический срок зависит от результатов размещения.</p>
+    </section>
+
+    <section class="history-section" aria-labelledby="history-title">
+      <div class="history-heading"><div><p class="eyebrow">Биржевые данные</p><h2 id="history-title">Динамика AMNR и AMFL</h2></div><p>Исторические результаты на общую сумму <strong id="history-amount">30 000 000 ₽</strong>. Каждый фонд рассчитывается отдельно.</p></div>
+      <div class="calculator" aria-label="Исторический калькулятор двух фондов">
+        <div id="funds-panel">
+          <div class="periods" role="group" aria-label="Период"><button data-range="1w" aria-pressed="false">1Н</button><button data-range="1m" aria-pressed="false">1М</button><button data-range="3m" class="active" aria-pressed="true">3М</button><button data-range="6m" aria-pressed="false">6М</button><button data-range="since-jul-2026" aria-pressed="false">С 1 июля 2026</button><button data-range="ytd" aria-pressed="false">С начала года</button><button data-range="1y" aria-pressed="false">1Г</button><button data-range="all" aria-pressed="false">Всё время</button><button id="custom-toggle" aria-expanded="false" aria-pressed="false" aria-controls="custom-form">Свои даты</button></div>
+          <form id="custom-form" class="custom-form" hidden><label>Начало периода<input type="date" id="date-from" required></label><label>Конец периода<input type="date" id="date-till" required></label><button class="primary" type="submit">Применить</button><p class="field-error" id="date-error" role="alert" hidden></p></form>
+          <div class="comparison-layout"><div class="chart-column">
+            <div class="chart-heading"><h3>Историческая доходность</h3><div class="mode-switch" role="group" aria-label="Вид графика"><button class="active" aria-pressed="true" data-mode="percent">Изменение, %</button><button aria-pressed="false" data-mode="price">Цена, ₽</button></div></div>
+            <div id="fund-toggles" class="fund-toggles" role="group" aria-label="Инструменты на графике"></div>
+            <div class="chart-options"><span>Нажмите на фонд, чтобы включить или скрыть</span><label><input id="show-isin" type="checkbox">Показать ISIN</label></div>
+            <div class="chart-wrap"><div id="chart" role="img" aria-label="Интерактивный график AMNR и AMFL"></div><div class="chart-overlay" id="chart-overlay" role="status" hidden></div><div id="crosshair-tip" class="crosshair-tip" hidden></div></div>
+            <div class="chart-meta"><span id="actual-period">Получаем котировки…</span><button id="refresh" type="button">Обновить данные</button></div><p id="chart-notice" class="notice" role="status" hidden></p>
+          </div><aside class="results-column" aria-labelledby="results-title"><h3 id="results-title">Результат на ваши активы</h3><div id="fund-results" class="fund-results" aria-live="polite"></div></aside></div>
+          <details class="methodology"><summary>Как рассчитаны исторические результаты</summary><div class="details-content"><p>Используются дневные цены закрытия из открытого MOEX ISS. Текущая свеча может быть незавершённой; возможна задержка до 15 минут. При отсутствии соединения показывается сохранённая история с датой загрузки.</p><p>Начало и конец расчёта — общие торговые даты включённых фондов в выбранном диапазоне. Отсутствующие котировки не придумываются. Масштабирование графика не меняет заданный период.</p><p>Доходность за период = (конечная цена / начальная цена − 1) × 100%. Годовой эквивалент = ((конечная цена / начальная цена)<sup>365 / дни</sup> − 1) × 100%. Для одной даты годовая доходность отсутствует. Места — по исторической годовой доходности выбранных фондов; одинаковые округлённые ставки делят место.</p><p>Сумма текущих и дополнительных активов целиком применяется к каждому фонду отдельно. Покупается целое число паёв, остаток сохраняется. Расходы фонда отражены в цене пая. Налоги и проскальзывание не моделируются.</p><label class="fee-field">Комиссия за одну операцию, ₽<input id="trade-fee" type="number" min="0" max="1000000" step="0.01" value="0" inputmode="decimal"></label><p class="secondary">Одинаковая фиксированная комиссия за покупку и продажу учитывается только в историческом денежном результате. По умолчанию — 0 ₽.</p><p class="field-error" id="fee-error" role="alert" hidden></p><p class="secondary">Источник — <a href="https://iss.moex.com/iss/reference/" target="_blank" rel="noopener">MOEX ISS</a>. График — <a href="https://www.tradingview.com/lightweight-charts/" target="_blank" rel="noopener">TradingView Lightweight Charts™</a>.</p></div></details>
+        </div>
+      </div>
+    </section>
+    <footer>AMNR и AMFL · Котировки MOEX ISS · <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView Lightweight Charts™</a></footer>
+  </main>
+</body>
+</html>

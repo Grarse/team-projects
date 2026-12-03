@@ -1,0 +1,11 @@
+{
+  "name": "asset-recovery-calculator",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node tools/preview.mjs",
+    "build": "node tools/build.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "refresh:market": "node --use-system-ca tools/refresh-market.mjs"
+  }
+}

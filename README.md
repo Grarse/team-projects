@@ -4,6 +4,8 @@
 
 ## Проекты
 
+- [Калькулятор покрытия убытка: AMNR и AMFL](./asset-recovery-calculator/) · [Открыть страницу](https://grarse.github.io/team-projects/asset-recovery-calculator/)
+
 - [Разблокировка активов и управление ликвидностью](./corporate-liquidity-proposal/) · [Открыть защищённую страницу](https://grarse.github.io/team-projects/corporate-liquidity-proposal/)
 
 - [Калькулятор: распределение капитала по ИИС-3](./iis-allocation-calculator/) · [Открыть страницу](https://grarse.github.io/team-projects/iis-allocation-calculator/)
